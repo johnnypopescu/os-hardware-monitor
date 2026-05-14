@@ -45,25 +45,11 @@ cmake --build .
 
 Or open in CLion — `CMakeLists.txt` is auto-detected.
 
-## Example output
+## Live output
 
-```
-=== System Monitor ===
+![OS Monitor Live](screenshots/os_monitor.png)
 
-  RAM:    9.34 / 16.00 GB (58%)
-          Liber: 6.66 GB
-          [###########.........]
-
-  CPU:    12%
-          [##..................]
-
-  Disk C:\ 287.5 / 476.3 GB (60%)
-          Liber: 188.8 GB
-
-  Battery: 78% (pe baterie)
-
-(refresh la 1s)
-```
+Each second the program refreshes all readings: RAM, CPU%, disk usage on each partition, and battery state.
 
 ## Possible extensions
 
