@@ -1,59 +1,36 @@
 # OS Hardware Monitor
 
-Live system monitor that reads **real Windows statistics** through the Win32 API and displays them in a refreshing console UI.
+Monitor pentru Windows scris in C++17. Citeste statistici reale (RAM, CPU, disk, baterie) folosind Win32 API si le afiseaza intr-o consola care se actualizeaza la 1 secunda.
 
-Built in **C++17** to practice OOP design while interacting directly with the operating system — no simulated data.
+## Ce monitorizeaza
 
-## What it monitors
-
-| Resource | Win32 API used |
+| Resursa | API folosit |
 |---|---|
-| RAM (total / used / free) | `GlobalMemoryStatusEx` |
-| CPU usage | `GetSystemTimes` (delta-based calculation) |
-| Disk space (C:\) | `GetDiskFreeSpaceExA` |
-| Battery (% + charging state) | `GetSystemPowerStatus` |
+| RAM | `GlobalMemoryStatusEx` |
+| CPU | `GetSystemTimes` |
+| Disk | `GetDiskFreeSpaceExA` |
+| Baterie | `GetSystemPowerStatus` |
 
-The UI refreshes every second with ANSI escape codes.
+## Design OOP
 
-## OOP concepts demonstrated
-
-- **Abstraction** — `SystemStat` is an abstract interface with pure virtual `fetchData()`, `display()` and `getName()`
-- **Polymorphism** — `SystemMonitor` holds `SystemStat*` pointers and calls them uniformly
-- **Inheritance** — `RAMMonitor`, `CPUMonitor`, `DiskMonitor`, `BatteryMonitor` each implement the interface in their own way
-- **Composition** — `SystemMonitor` contains a vector of monitor pointers (has-a relationship)
-
-## Why CPU usage needs two readings
-
-`GetSystemTimes` returns cumulative tick counts since boot — idle, kernel, user. A single reading tells you nothing; you need **two readings 1 second apart** and compute the delta:
-
-```
-cpu_usage = (kernelDelta + userDelta - idleDelta) / (kernelDelta + userDelta) * 100
-```
-
-The first iteration of the program is a calibration pass.
+- `SystemStat` interfata abstracta cu `fetchData()` si `display()`
+- `RAMMonitor`, `CPUMonitor`, `DiskMonitor`, `BatteryMonitor` o implementeaza
+- `SystemMonitor` tine un `vector<SystemStat*>` si le apeleaza polimorfic
 
 ## Build & run
 
-Windows only (uses `windows.h`).
+Doar pe Windows (foloseste `windows.h`).
 
-```bash
-mkdir build && cd build
+```
+mkdir build
+cd build
 cmake ..
 cmake --build .
 ./OSMonitor
 ```
 
-Or open in CLion — `CMakeLists.txt` is auto-detected.
+Sau direct in CLion.
 
-## Live output
+## Output
 
-![OS Monitor Live](screenshots/os_monitor.png)
-
-Each second the program refreshes all readings: RAM, CPU%, disk usage on each partition, and battery state.
-
-## Possible extensions
-
-- Cross-platform support via `/proc` on Linux
-- Logging to a CSV file with timestamps
-- Alert when a resource exceeds a threshold (visual + sound)
-- GPU usage via NVAPI or WMI
+![OS Monitor](screenshots/os_monitor.png)
