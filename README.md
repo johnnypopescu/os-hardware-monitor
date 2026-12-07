@@ -1,27 +1,29 @@
 # OS Hardware Monitor
 
-Monitor pentru Windows scris in C++17. Citeste statistici reale (RAM, CPU, disk, baterie) folosind Win32 API si le afiseaza intr-o consola care se actualizeaza la 1 secunda.
+*[Română](README.ro.md)*
 
-## Ce monitorizeaza
+A Windows system monitor written in C++17 that reads live hardware metrics (RAM, CPU, disk, battery) using the Win32 API and refreshes a console dashboard every second.
 
-| Resursa | API folosit |
+## Monitored Metrics
+
+| Resource | Win32 API Used |
 |---|---|
 | RAM | `GlobalMemoryStatusEx` |
 | CPU | `GetSystemTimes` |
 | Disk | `GetDiskFreeSpaceExA` |
-| Baterie | `GetSystemPowerStatus` |
+| Battery | `GetSystemPowerStatus` |
 
-## Design OOP
+## OOP Design
 
-- `SystemStat` interfata abstracta cu `fetchData()` si `display()`
-- `RAMMonitor`, `CPUMonitor`, `DiskMonitor`, `BatteryMonitor` o implementeaza
-- `SystemMonitor` tine un `vector<SystemStat*>` si le apeleaza polimorfic
+- `SystemStat`: abstract base interface declaring `fetchData()` and `display()`
+- `RAMMonitor`, `CPUMonitor`, `DiskMonitor`, `BatteryMonitor`: concrete implementations
+- `SystemMonitor`: holds a `vector<SystemStat*>` and updates/displays all monitors polymorphically
 
-## Build & run
+## Build & Run
 
-Doar pe Windows (foloseste `windows.h`).
+Windows only (uses `windows.h`).
 
-```
+```bash
 mkdir build
 cd build
 cmake ..
@@ -29,7 +31,7 @@ cmake --build .
 ./OSMonitor
 ```
 
-Sau direct in CLion.
+Or open and run directly in CLion.
 
 ## Output
 
